@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keepsake cards – EcoOils Demo Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.tools{max-width:620px;margin:0 auto;padding:16px var(--pad)}
+.tools textarea{width:100%;box-sizing:border-box;min-height:90px;padding:10px;border-radius:8px;border:1px solid #555;background:#1b1b1d;color:#fff;font:inherit;font-size:16px}
+.sheet{display:grid;grid-template-columns:repeat(2,90mm);gap:3mm;justify-content:center;padding:6mm 0}
+.kc{width:90mm;height:55mm;box-sizing:border-box;background:#1b1b1d;color:#fff;border-radius:4mm;padding:4mm;display:grid;grid-template-columns:1fr 36mm;gap:3mm;border:1px solid #444;break-inside:avoid;page-break-inside:avoid}
+.kc .l{display:flex;flex-direction:column;justify-content:space-between}
+.kc .t{font-weight:300;letter-spacing:.16em;text-transform:uppercase;font-size:3.2mm;color:#bbb}
+.kc .n{font-size:5.4mm;font-weight:500;color:#ffc600;line-height:1.15}
+.kc .m{font-size:3mm;color:#ddd;line-height:1.3}
+.kc .me{margin-top:1.6mm;padding-top:1.4mm;border-top:.2mm solid #555;color:#ffc600;font-size:2.7mm;letter-spacing:.04em}
+.kc .q{background:#fff;border-radius:2mm;padding:1.5mm;align-self:center}.kc .q svg{display:block;width:100%;height:auto}
+.kc .s{font-size:2.6mm;text-align:center;color:#222;margin-top:1mm;letter-spacing:.06em;text-transform:uppercase}
+@media print{.noprint{display:none}body{background:#fff}.sheet{padding:0}@page{size:A4;margin:4mm}}
+</style>
+</head>
+<body>
+<div class="tools noprint">
+ <a class="back" href="index.html">← Demo Hub</a>
+ <h2>Keepsake cards (rate your visit)</h2>
+ <p style="color:var(--muted)">Type one VIP name per line (optional; names stay in this browser only and are never saved). Leave blank for 10 unnamed cards (visiting-card size, 90 x 55 mm, 10 per A4 page, cut and laminate). The line below is your own name and title on the card. Print on A4, matte, then laminate. Each QR opens the rating page; a named card greets that person.</p>
+ <textarea id="names" placeholder="One name per line"></textarea>
+ <input id="me" value="Ignatius Fernandes · HSSE Manager · Mentari Project" style="width:100%;box-sizing:border-box;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #555;background:#1b1b1d;color:#fff;font-size:16px" aria-label="Your name and title on the card">
+ <p><button class="btn yellow" id="mk">Make cards</button> <button class="btn" onclick="window.print()">Print</button></p>
+</div>
+<div class="sheet" id="sheet"></div>
+<script src="vendor/qrcode.js"></script>
+<script>
+var BASE=location.href.replace(/[^/]*([?#].*)?$/,"");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function make(){
+ var names=document.getElementById("names").value.split("\n").map(function(x){return x.trim()}).filter(Boolean).slice(0,24);
+ if(!names.length)names=["","","","","","","","","",""];
+ document.getElementById("sheet").innerHTML=names.map(function(n){
+  var u=BASE+"feedback.html"+(n?"?n="+encodeURIComponent(n):"");
+  var q=qrcode(0,"M");q.addData(u);q.make();
+  return '<div class="kc"><div class="l"><div><div class="t">Mentari · Finishing strong &amp; safe start-up</div>'+(n?'<div class="n">'+esc(n)+'</div>':'')+'</div>'+
+   '<div class="m">Thank you for visiting Booth 1 (HSSE).<br>Scan to rate your visit and tell us what you would want next.<div class="me">'+esc(document.getElementById("me").value)+'</div></div></div>'+
+   '<div><div class="q">'+q.createSvgTag({cellSize:6,margin:0,scalable:true})+'</div><div class="s" style="color:#bbb">Rate your visit</div></div></div>'}).join("");
+}
+document.getElementById("mk").onclick=make;make();
+</script>
+</body>
+</html>

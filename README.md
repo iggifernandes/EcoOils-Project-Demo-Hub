@@ -80,3 +80,7 @@ Uses `BarcodeDetector` + `getUserMedia` (Chrome / Edge on Android and desktop; n
 ## v1.14 – Admin login
 • Live-app links and STAFF mode now need the **Admin** login (link at the very bottom of the Hub). It uses the same PIN service as the Master HSSE Hub (`hub-auth.gs`): the PIN is never in the code, it is set only through "Forgot PIN / set PIN" (a 6-digit code is emailed to the owner account), 5 wrong PINs lock it for 15 minutes, and "Trust this device" keeps a 90-day token that the service re-checks on every page load. `?staff=1` is disabled, so nobody can switch it on from the address bar.
 • To make the code go to the work mailbox instead of the Google account that owns the script, set Script Property `ADMIN_EMAIL` and deploy hub-auth.gs v2.3.0 (optional).
+
+## v1.15 – Keepsake card + rating page
+• `feedback.html` (EN/ID/MS): 5 stars, what they tried, comment, optional name. It posts to the existing hub-auth feedback action, so answers land in the Google Sheet "EcoOils Hub Feedback" (source "booth-card"; a 1-2 star rating also emails the owner). `?n=<name>` greets a named VIP.
+• `keepsake.html`: print sheet of laminate-ready cards (QR to the rating page). Type VIP names (one per line) to print named cards; names are not stored. Print on A4, matte, laminate.
