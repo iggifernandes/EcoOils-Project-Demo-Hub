@@ -71,3 +71,8 @@ Uses `BarcodeDetector` + `getUserMedia` (Chrome / Edge on Android and desktop; n
 ## v1.12 – Real Gate Pass in the demo
 • "Try the demo" for Gate Pass (and its QR / scan / hub links) now opens the **real Gate Pass app** (`real.html?app=gate`). The page loads the live `index.html` and the live `Code.gs` from the Gate Pass site and runs that backend inside the browser on invented sample data (`js/gas-mock.js`, a browser port of the Gate Pass `dev/mock.js`). It therefore always matches the live version and reaches no real records. Needs internet; nothing is saved (sandboxed frame). Buttons on the yellow bar: **Fill sample** (fills the real form with sample details and sample pictures), **Restart demo**.
 • The earlier imitation demo is only used with `demo.html?app=gate&simple=1`. The tour text now follows the real flow: pass with QR, four signatures (driver, IC rep, EcoOils rep, Site Lead), security release.
+
+## v1.13 – Guard release in the real Security Patrol
+• `real.html?app=gate` now has two tabs on one shared stand-in: **1 · IC: Gate Pass** (the real Gate Pass app) and **2 · Guard: Patrol** (the real Security Patrol app, already logged in as "Sample Guard"; it loads the live `index.html` and `Code.gs` of the Patrol site). The Patrol backend talks to the Gate Pass stand-in the same way it talks to the real one (`GATEPASS_URL` / `GATEPASS_SECRET` bridge).
+• Demo path: **Fill sample** → Next, Next, Submit (pass with QR) → **Attach signed copy** (stands in for scanning the paper with four signatures) → tab 2 → **Gate pass** → open the pass → tick the five checks → **Release vehicle**.
+• Both apps are the live versions, so the demo follows any future change automatically. Needs internet. Nothing is saved or sent.

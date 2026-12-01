@@ -7,16 +7,21 @@
 <meta name="theme-color" content="#1b1b1d">
 <style>
 html,body{margin:0;height:100%;background:#1b1b1d;font-family:system-ui,Segoe UI,Roboto,sans-serif}
-.bar{position:fixed;top:0;left:0;right:0;height:34px;background:#ffc600;color:#1b1b1d;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:13px;font-weight:600;z-index:5}
-.bar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.bar a,.bar button{background:#1b1b1d;color:#fff;border:0;border-radius:6px;padding:5px 10px;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
-iframe{position:fixed;top:34px;left:0;width:100%;height:calc(100% - 34px);border:0;background:#fff}
-#msg{color:#fff;padding:60px 20px;text-align:center}
+.bar{position:fixed;top:0;left:0;right:0;min-height:36px;background:#ffc600;color:#1b1b1d;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;font-size:12px;font-weight:600;z-index:5;box-sizing:border-box}
+.bar .sp{flex:1}
+.bar a,.bar button{background:#1b1b1d;color:#fff;border:0;border-radius:6px;padding:6px 10px;font:inherit;text-decoration:none;cursor:pointer}
+.bar button.on{background:#fff;color:#1b1b1d;outline:2px solid #1b1b1d}
+.bar button:disabled{opacity:.4}
+#note{position:fixed;left:8px;right:8px;top:48px;background:#1b1b1d;color:#fff;border-radius:8px;padding:10px 12px;font-size:13px;z-index:6}
+iframe{position:fixed;top:var(--bh,76px);left:0;width:100%;height:calc(100% - var(--bh,76px));border:0;background:#fff}
+#tabs{display:contents}#tabs[hidden]{display:none}
+#msg{color:#fff;padding:100px 20px;text-align:center}
 </style>
 </head>
 <body>
-<div class="bar"><span id="t">DEMO · the real app with sample data · nothing is saved or sent</span><button id="fs">Fill sample</button><button id="rs">Restart demo</button><a href="index.html">Demo Hub</a></div>
-<div id="msg">Loading the real app…</div>
+<div class="bar"><span id="t">DEMO · real apps, sample data, nothing saved or sent. Steps: Fill sample → Next, Next, Submit → Attach signed copy → tab 2</span><span class="sp"></span><span id="tabs" hidden><button id="tc" class="on">1 · IC: Gate Pass</button><button id="tg">2 · Guard: Patrol</button></span><button id="fs">Fill sample</button><button id="sg">Attach signed copy</button><button id="rs">Restart</button><a href="index.html">Hub</a></div>
+<div id="note" hidden></div>
+<div id="msg">Loading the real apps…</div>
 <script src="js/gas-mock.js"></script>
 <script src="js/real.js"></script>
 </body>

@@ -65,11 +65,12 @@ window.GasMock=function(src,opts){
    UrlFetchApp:{fetch:function(){throw new Error('offline demo')}},
    ScriptApp:{getProjectTriggers:function(){return []},newTrigger:function(){var t={timeBased:function(){return t},everyDays:function(){return t},atHour:function(){return t},create:function(){return t},forSpreadsheet:function(){return t},onChange:function(){return t},onEdit:function(){return t}};return t},deleteTrigger:function(){}},
    HtmlService:{},mails:mails,logs:logs};
+  if(opts.extra)for(var ek in opts.extra)ctx[ek]=opts.extra[ek];
   var names=Object.keys(ctx);
-  var body=src+'\n;return {doPost:typeof doPost==="function"?doPost:null,setup:typeof setup==="function"?setup:null};';
+  var body=src+'\n;return {doPost:typeof doPost==="function"?doPost:null,setup:typeof setup==="function"?setup:null,ev:function(x){return eval(x)}};';
   var api=(new Function(names.join(','),body)).apply(null,names.map(function(k){return ctx[k]}));
   if(opts.setup!==false&&api.setup)api.setup();
-  return {props:props,sheets:sheets,files:files,mails:mails,logs:logs,ctx:ctx,
+  return {ev:api.ev,props:props,sheets:sheets,files:files,mails:mails,logs:logs,ctx:ctx,
     call:function(b){return JSON.parse(api.doPost({postData:{contents:JSON.stringify(b)}}).s)}};
 };
 })();
