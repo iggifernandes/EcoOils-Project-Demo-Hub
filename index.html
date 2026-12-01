@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EcoOils Demo Hub</title>
 <meta name="theme-color" content="#1b1b1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,7 +23,7 @@
     <small data-i="site">Sei Mangkei</small>
   </div>
   <div class="right">
-    <div class="ver" id="ver">v1.8</div>
+    <div class="ver" id="ver">v1.9</div>
     <div class="lang" role="group" aria-label="Language">
       <button data-l="en" aria-pressed="true">EN</button><button data-l="id" aria-pressed="false">ID</button><button data-l="ms" aria-pressed="false">MS</button>
     </div>
@@ -30,7 +33,7 @@
 <section class="hero">
   <h1 data-i="heroTitle"></h1>
   <p data-i="heroText"></p>
-  <p><a class="btn yellow" href="scan.html" data-i="scanTry"></a></p>
+  <p class="btns"><a class="btn yellow" href="watch.html?all=1" data-i="watchAll"></a><a class="btn" href="scan.html" data-i="scanTry"></a><button class="btn ghost" id="install" data-i="installApp" hidden></button></p>
 </section>
 
 <div class="stats">

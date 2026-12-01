@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch it happen – EcoOils Demo Hub</title>
+<meta name="theme-color" content="#1b1b1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/watch.css">
+</head>
+<body class="watch">
+<div class="ribbon" id="ribbon">DEMO – sample data</div>
+<header class="wtop">
+  <a class="btn ghost" href="index.html" id="back">← Demo Hub</a>
+  <h1 id="title"></h1>
+  <div class="right">
+    <div class="ver" id="ver">v1.9</div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="id">ID</button><button data-l="ms">MS</button></div>
+  </div>
+</header>
+<nav class="wlist" id="list"></nav>
+<main class="wstage"><video id="v" muted autoplay playsinline controls preload="auto"></video></main>
+<div class="wbar">
+  <button class="btn ghost" id="prev"></button>
+  <button class="btn ghost" id="next"></button>
+  <span class="seg" id="speed" role="group" aria-label="Speed"><button data-s="1">1×</button><button data-s="1.5">1.5×</button><button data-s="2">2×</button></span>
+  <button class="btn" id="all"></button>
+  <button class="btn ghost" id="full"></button>
+  <a class="btn yellow" id="try"></a>
+</div>
+<p class="wnote" id="note"></p>
+<script src="js/i18n.js"></script>
+<script src="js/watch.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* EcoOils Demo Hub - front door: tiles, language, tours, idle/attract mode. */
-const VERSION = "v1.8";
+const VERSION = "v1.9";
 /* STAFF mode: live-app links are hidden by default so visitors only reach sample-data demos.
    Open index.html?staff=1 once on a device to show them (e.g. for Iggy); ?staff=0 hides them again. */
 const _q = new URLSearchParams(location.search).get("staff");
@@ -91,7 +91,7 @@ function render() {
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === I18N.lang));
   $("#apps").innerHTML = APPS.map(a => `<article class="tile">
     <div class="ico">${svgIco(a.id)}</div><h3>${esc(p(a.name))}</h3><p>${esc(p(a.purpose))}</p>
-    <div class="btns">${DEMOS.includes(a.id) ? `<a class="btn yellow" href="demo.html?app=${a.id}">${t("tryDemo")}</a><button class="btn ghost" data-tour="${a.id}">${t("tour")}</button>` : `<button class="btn" data-tour="${a.id}">${t("tour")}</button>`}
+    <div class="btns"><a class="btn yellow wide" href="watch.html?app=${a.id}">▶ ${t("watch")}</a>${DEMOS.includes(a.id) ? `<a class="btn" href="demo.html?app=${a.id}">${t("tryDemo")}</a><button class="btn ghost" data-tour="${a.id}">${t("tour")}</button>` : `<button class="btn" data-tour="${a.id}">${t("tour")}</button>`}
     ${a.id === "induct" ? `<a class="btn yellow" href="${URLS.induct}?vip=1">${t("vipSkim")}</a>` : ""}
     ${STAFF ? `<a class="btn ghost" href="${URLS[a.id]}" target="_blank" rel="noopener">${t("open")}</a>` : ""}</div></article>`).join("");
   const reg = REGISTER.filter(d => d.show !== false);
@@ -104,7 +104,8 @@ function render() {
     const url = d.repo ? SITE + d.repo + "/" : null;
     const link = d.status === "soon" || !STAFF ? "" : url ? `<a class="dl" href="${url}" target="_blank" rel="noopener">${t("open")}</a>` : `<span class="dl soonlink">${t("linkSoon")}</span>`;
     const demo = d.demo ? `<a class="dl demolink" href="patroli.html">${t("tryDemo")} <i>${t("demoTag")}</i></a>` : "";
-    return `<li><span class="dn">${esc(d.name)}</span>${d.note ? `<span class="note">${t(d.note)}</span>` : ""}<span class="chip s-${d.status}">${t("st_" + d.status)}</span>${link}${demo}</li>`;
+    const watch = d.demo ? `<a class="dl demolink" href="watch.html?app=patrol">▶ ${t("watch")}</a>` : "";
+    return `<li><span class="dn">${esc(d.name)}</span>${d.note ? `<span class="note">${t(d.note)}</span>` : ""}<span class="chip s-${d.status}">${t("st_" + d.status)}</span>${link}${watch}${demo}</li>`;
   };
   $("#secs").innerHTML = ["live", "testing", "soon"].map(k => `<section class="sect"><h2>${t("sec_" + k)} <span class="cnt">${groups[k].length}</span></h2><ul class="dir">${groups[k].map(row).join("")}</ul></section>`).join("");
   if (Tour.active()) Tour.refresh();
@@ -134,6 +135,11 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#attract").addEventListener("click", wake);
   ["pointerdown", "keydown", "touchstart", "mousemove", "scroll"].forEach(ev =>
     document.addEventListener(ev, () => { if (!$("#attract").classList.contains("on")) resetIdle(); }, { passive: true }));
+  /* app shortcut: Chrome / Edge offer to install the hub on desktop and Android */
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#install").hidden = false; });
+  window.addEventListener("appinstalled", () => { $("#install").hidden = true; });
+  $("#install").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("#install").hidden = true; });
   I18N.set(I18N.lang);
   render();
   resetIdle();

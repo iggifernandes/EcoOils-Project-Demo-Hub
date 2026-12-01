@@ -23,6 +23,11 @@ Locally: run `python3 -m http.server` in this folder and browse to http://localh
 * `vendor/qrcode.js` (MIT, qrcode-generator) and Jost (OFL, embedded as base64 in `css/style.css`) are vendored, so nothing loads from a CDN.
 * `sw.js` – offline cache. **When you change any file, bump `CACHE` in `sw.js`** (and `VERSION` in `js/app.js` / `PV` in `js/patroli.js`; now v1.3).
 
+## v1.9 – Watch it happen + app shortcut
+• Every app tile has **Watch demo** (`watch.html?app=<id>`); Security Patrol has it on its register row. **Play all demos** (`watch.html?all=1`) loops all ten for a monitor, with 1× / 1.5× / 2× and full screen. The screen is kept awake while playing.
+• The recordings in `videos/` are the real app screens with a stand-in backend and invented sample data (the HSSE Tracker one is the sample dashboard). Nothing reaches live records. Do not add recordings that show real people, ID cards or number plates: this repo is public.
+• App shortcut: the hub is installable (`manifest.webmanifest`). Chrome / Edge on a computer: **Install app** button. Android Chrome: **Install app** button or menu > Add to Home screen.
+
 ## Reset
 * Hub: after 60 s without touch it closes any tour, returns to the top and shows the "Tap to start" animation. Tap to continue. Add `#attract` to the URL to preview it.
 * Patroli: **Reset demo** button, or automatic reset after 60 s idle. State is kept in the browser's localStorage only. Clear site data to wipe everything.
