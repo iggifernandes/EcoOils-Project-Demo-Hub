@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Sample illustration: contractor representatives seated around a table for the SIMOPS meeting">
+  <rect width="480" height="270" fill="#e9eef2"/>
+  <rect y="0" width="480" height="150" fill="#dfe6ec"/>
+  <rect y="150" width="480" height="120" fill="#c9b79c"/>
+  <!-- wall screen -->
+  <rect x="150" y="26" width="180" height="76" rx="4" fill="#1b1b1d"/>
+  <rect x="156" y="32" width="168" height="64" fill="#2d3a45"/>
+  <text x="240" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#FFC600">SIMOPS MEETING</text>
+  <rect x="166" y="60" width="52" height="8" fill="#44a276"/><rect x="166" y="72" width="76" height="8" fill="#dd1d21"/><rect x="166" y="84" width="40" height="6" fill="#8aa0b2"/>
+  <rect x="250" y="60" width="64" height="30" fill="#3c4c59"/><text x="282" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fff">Area map</text>
+  <!-- seated people behind table (back row) -->
+  <g>
+    <!-- person 1 -->
+    <rect x="62" y="128" width="64" height="62" rx="14" fill="#f2a900"/><circle cx="94" cy="112" r="17" fill="#e0ac7b"/><path d="M76 108a18 16 0 0 1 36 0z" fill="#ffffff"/><rect x="72" y="106" width="44" height="5" rx="2" fill="#e8e8e8"/>
+    <rect x="76" y="140" width="6" height="40" fill="#fff" opacity=".85"/><rect x="106" y="140" width="6" height="40" fill="#fff" opacity=".85"/>
+    <!-- person 2 -->
+    <rect x="146" y="124" width="64" height="66" rx="14" fill="#f2a900"/><circle cx="178" cy="108" r="17" fill="#8d5a3b"/><path d="M160 104a18 16 0 0 1 36 0z" fill="#ffd400"/><rect x="156" y="102" width="44" height="5" rx="2" fill="#e6bd00"/>
+    <rect x="160" y="136" width="6" height="44" fill="#fff" opacity=".85"/><rect x="190" y="136" width="6" height="44" fill="#fff" opacity=".85"/>
+    <!-- person 3 -->
+    <rect x="230" y="126" width="64" height="64" rx="14" fill="#f2a900"/><circle cx="262" cy="110" r="17" fill="#c68b5e"/><path d="M244 106a18 16 0 0 1 36 0z" fill="#dd1d21"/><rect x="240" y="104" width="44" height="5" rx="2" fill="#b81619"/>
+    <rect x="244" y="138" width="6" height="42" fill="#fff" opacity=".85"/><rect x="274" y="138" width="6" height="42" fill="#fff" opacity=".85"/>
+    <!-- person 4 -->
+    <rect x="314" y="128" width="64" height="62" rx="14" fill="#f2a900"/><circle cx="346" cy="112" r="17" fill="#e0ac7b"/><path d="M328 108a18 16 0 0 1 36 0z" fill="#2b6cb0"/><rect x="324" y="106" width="44" height="5" rx="2" fill="#225a96"/>
+    <rect x="328" y="140" width="6" height="40" fill="#fff" opacity=".85"/><rect x="358" y="140" width="6" height="40" fill="#fff" opacity=".85"/>
+    <!-- person 5 -->
+    <rect x="394" y="130" width="62" height="60" rx="14" fill="#f2a900"/><circle cx="425" cy="114" r="17" fill="#a96f47"/><path d="M407 110a18 16 0 0 1 36 0z" fill="#44a276"/><rect x="415" y="108" width="20" height="5" rx="2" fill="#378862"/>
+  </g>
+  <!-- table -->
+  <rect x="20" y="178" width="440" height="22" rx="4" fill="#8a5a2b"/>
+  <rect x="20" y="198" width="440" height="8" fill="#6d4520"/>
+  <rect x="44" y="206" width="10" height="46" fill="#5a3818"/><rect x="426" y="206" width="10" height="46" fill="#5a3818"/>
+  <!-- items on table -->
+  <rect x="70" y="168" width="40" height="10" rx="1" fill="#f7f7f7"/><rect x="80" y="165" width="22" height="3" fill="#cfd6dc"/>
+  <rect x="150" y="160" width="40" height="18" rx="2" fill="#4b5560"/><rect x="154" y="163" width="32" height="12" fill="#9cc3e4"/>
+  <rect x="238" y="168" width="44" height="10" rx="1" fill="#f7f7f7"/><rect x="246" y="165" width="28" height="3" fill="#cfd6dc"/>
+  <ellipse cx="330" cy="172" rx="9" ry="3" fill="#e8e8e8"/><rect x="321" y="164" width="18" height="8" rx="2" fill="#fff"/>
+  <rect x="396" y="166" width="40" height="12" rx="1" fill="#f7f7f7"/>
+  <text x="240" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#58626b" letter-spacing="1">SAMPLE ILLUSTRATION · NOT A REAL PHOTO</text>
+</svg>

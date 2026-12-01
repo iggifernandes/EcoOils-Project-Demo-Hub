@@ -62,3 +62,8 @@ Uses `BarcodeDetector` + `getUserMedia` (Chrome / Edge on Android and desktop; n
 ## v1.10 – Watch it happen
 • Default speed is 1.25× (buttons 0.75× / 1× / 1.25× / 1.5× / 2×; earlier saved speeds are ignored).
 • The player's own control bar was covering the captions that are part of the video; it is replaced by a play/pause and seek bar below the picture. Tap the picture to pause.
+
+## v1.11 – Gate Pass paper process, SIMOPS meeting photo
+• Gate Pass (interactive demo and tour): Request → HSSE approval → print and sign by hand (requester and HSSE signature boxes on the paper pass, EOSM-HSSE-FM003) → the security guard scans the QR on the paper → released. The paper is not kept at the gate; it goes out with the driver.
+• SIMOPS tour has a "Photo of who attended" step with a sample illustration of contractor representatives seated around a meeting table (`images/simops-meeting-sample.svg`, drawn, not a real photo, so no real people).
+• The recordings in `videos/` (Watch page) are unchanged: the Gate Pass and SIMOPS recordings still show the earlier flow and the earlier sample photo until they are re-recorded.

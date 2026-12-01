@@ -1,6 +1,6 @@
 /* EcoOils Demo Hub – interactive sample-data demos (UA/UC, Gate Pass, Driver's Log, Tracker, Walkthrough).
    Everything is fictional sample data. State lives in localStorage on this device only. Reset: button or 60 s idle. */
-const DV = "v1.5";
+const DV = "v1.11";
 const IDLE_MS = 60000;
 const L = (a, b, c) => [a, b, c];
 const tr = x => I18N.pick(x);
@@ -80,10 +80,12 @@ const GP_VEH = [["a", L("Truck BB 1234 XX", "Truk BB 1234 XX", "Lori BB 1234 XX"
 const GP_SEED = [{ id: "GP-0457", item: "pipe", co: "kks", t: "09:02", st: "closed" }, { id: "GP-0456", item: "drum", co: "wen", t: "08:15", st: "closed" }, { id: "GP-0455", item: "tool", co: "gsb", t: "07:48", st: "closed" }];
 const gate = {
   title: L("Material Gate Pass", "Gate Pass Material", "Pas Pintu Bahan"),
-  fresh: () => ({ item: null, qty: "1", co: null, veh: null, step: 0, no: null, ts: {}, log: [] }),
+  fresh: () => ({ item: null, qty: "1", co: null, veh: null, step: 0, no: null, ts: {}, log: [], sig: {} }),
   view(S) {
-    const stp = [L("Request", "Permintaan", "Permintaan"), L("HSSE approval", "Persetujuan HSSE", "Kelulusan HSSE"), L("Gate QR", "QR Gerbang", "QR Pintu"), L("Cleared", "Diizinkan", "Dibenarkan")];
-    const stepper = `<div class="stepper">${stp.map((s, i) => `<div class="${i < S.step ? "done" : i === S.step ? "now" : ""}"><b>${i < S.step ? "✔" : i + 1}</b>${tr(s)}</div>`).join("")}</div>`;
+    const stp = [L("Request", "Permintaan", "Permintaan"), L("HSSE approval", "Persetujuan HSSE", "Kelulusan HSSE"), L("Sign on paper", "Tanda tangan di kertas", "Tandatangan di kertas"), L("Guard scan", "Pindai satpam", "Imbasan pengawal"), L("Released", "Dilepas", "Dilepaskan")];
+    const sigSvg = n => `<svg class="sigsvg" viewBox="0 0 120 40" aria-hidden="true"><path d="${n ? "M6 28c8-22 14-24 12-6s-6 14 4 6 8-18 16-14-2 18 8 10 12-12 14-4 4 10 12 2 10-8 16-6 10 6 14 0" : "M8 24c6-14 10-20 12-12s-8 20 2 14 12-18 14-8-4 14 6 8 10-14 18-8 2 12 10 4 14-14 18-6 6 8 12 6"}" fill="none" stroke="#1a3a8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const sigBox = (who, key, act) => `<div class="sigbox"><div class="sigline">${S.sig[key] ? sigSvg(key === "req") : `<button class="btn yellow" data-act="${act}">${tr(L("✍ Sign here", "✍ Tanda tangan", "✍ Tandatangan"))}</button>`}</div><small>${tr(who)}</small><small class="sd">${S.sig[key] ? S.ts[key] || "" : ""}</small></div>`;
+    const stepper = `<div class="stepper">${stp.map((s, i) => `<div class="${i < S.step || S.step === stp.length - 1 ? "done" : i === S.step ? "now" : ""}"><b>${i < S.step || S.step === stp.length - 1 ? "✔" : i + 1}</b>${tr(s)}</div>`).join("")}</div>`;
     const summary = `<div class="kv"><span>${tr(L("Pass", "Pas", "Pas"))}</span><b>${S.no}</b><span>${tr(L("Material", "Material", "Bahan"))}</span><b>${lab(GP_ITEMS, S.item)} × ${S.qty}</b><span>${tr(L("Contractor", "Kontraktor", "Kontraktor"))}</span><b>${lab(GP_CO, S.co)}</b><span>${tr(L("Vehicle", "Kendaraan", "Kenderaan"))}</span><b>${lab(GP_VEH, S.veh)}</b></div>`;
     const all = [...S.log, ...GP_SEED];
     const list = card(0, L("Recent passes", "Pas terbaru", "Pas terkini"), `<ul class="rows">${all.slice(0, 5).map(r => `<li><span class="id">${r.id}</span><span class="grow">${lab(GP_ITEMS, r.item)} · ${lab(GP_CO, r.co)}<br><small>${r.t}</small></span><span class="tag closed">${tr(L("Left site", "Keluar tapak", "Keluar tapak"))}</span></li>`).join("")}</ul>`);
@@ -96,17 +98,28 @@ const gate = {
     } else if (S.step === 1) {
       body = card(0, L("Waiting for HSSE approval", "Menunggu persetujuan HSSE", "Menunggu kelulusan HSSE"), summary + `<div class="actions"><button class="btn yellow big" data-act="approve">${tr(L("Approve (as HSSE)", "Setujui (sebagai HSSE)", "Luluskan (sebagai HSSE)"))}</button></div>`);
     } else if (S.step === 2) {
-      body = card(0, L("Approved · show this QR at the gate", "Disetujui · tunjukkan QR ini di gerbang", "Diluluskan · tunjuk QR ini di pintu"), `<div class="passgrid"><div class="qrbox">${qrSvg("EOP-DEMO-" + S.no)}</div><div>${summary}<div class="actions"><button class="btn yellow big" data-act="scan">${tr(L("Scan at the gate (as security)", "Pindai di gerbang (sebagai satpam)", "Imbas di pintu (sebagai pengawal)"))}</button></div></div></div>`);
+      const both = S.sig.req && S.sig.app;
+      body = card(0, L("Approved · print the pass and sign it by hand", "Disetujui · cetak pas dan tanda tangani", "Diluluskan · cetak pas dan tandatangan"),
+        `<div class="paper"><div class="phead"><b>${tr(L("MATERIAL GATE PASS", "PAS GERBANG MATERIAL", "PAS PINTU BAHAN"))}</b><small>EOSM-HSSE-FM003 · ${tr(L("sample", "contoh", "sampel"))}</small></div>
+        <div class="passgrid"><div class="qrbox">${qrSvg("EOP-DEMO-" + S.no)}</div><div>${summary}</div></div>
+        <div class="sigrow">${sigBox(L("Requester (signature)", "Pemohon (tanda tangan)", "Pemohon (tandatangan)"), "req", "sigreq")}${sigBox(L("HSSE approver (signature)", "Penyetuju HSSE (tanda tangan)", "Pelulus HSSE (tandatangan)"), "app", "sigapp")}</div></div>
+        <div class="actions"><button class="btn yellow big" data-act="handover" ${both ? "" : "disabled"}>${tr(L("Give the paper to the driver → gate", "Serahkan kertas ke pengemudi → gerbang", "Serahkan kertas kepada pemandu → pintu"))}</button></div>`);
+    } else if (S.step === 3) {
+      body = card(0, L("At the gate · the guard scans the QR on the paper", "Di gerbang · satpam memindai QR di kertas", "Di pintu · pengawal mengimbas QR pada kertas"),
+        `<div class="role">${tr(L("As the security guard", "Sebagai satpam", "Sebagai pengawal keselamatan"))}</div><div class="passgrid"><div class="paper small"><div class="phead"><b>EOSM-HSSE-FM003</b></div><div class="qrbox">${qrSvg("EOP-DEMO-" + S.no)}</div><div class="sigrow">${sigSvg(true)}${sigSvg(false)}</div></div><div>${summary}<div class="actions"><button class="btn yellow big" data-act="scan">${tr(L("Scan the QR and release", "Pindai QR dan lepaskan", "Imbas QR dan lepaskan"))}</button></div></div></div>`);
     } else {
-      body = `<div class="res"><b>✔ ${tr(L("Verified at gate", "Terverifikasi di gerbang", "Disahkan di pintu"))} · ${S.ts.out}</b><p>${tr(L("Material left site with an approved, traceable pass. No paper, no phone calls.", "Material keluar tapak dengan pas yang disetujui dan dapat dilacak. Tanpa kertas, tanpa telepon.", "Bahan keluar tapak dengan pas diluluskan dan boleh dijejak. Tanpa kertas, tanpa panggilan telefon."))}</p></div>` + card(0, L("Pass", "Pas", "Pas"), summary + `<div class="actions"><button class="btn yellow big" data-act="newpass">${tr(L("New pass", "Pas baru", "Pas baharu"))}</button></div>`);
+      body = `<div class="res"><b>✔ ${tr(L("Verified and released at the gate", "Terverifikasi dan dilepas di gerbang", "Disahkan dan dilepaskan di pintu"))} · ${S.ts.out}</b><p>${tr(L("The scan is saved in the app. The paper is not kept at the gate: it goes out with the driver, so guards in the industrial zone can see where the material comes from.", "Hasil pindai tersimpan di aplikasi. Kertas tidak ditahan di gerbang: kertas ikut keluar bersama pengemudi, supaya penjaga di kawasan industri tahu asal material.", "Imbasan disimpan dalam aplikasi. Kertas tidak ditahan di pintu: kertas keluar bersama pemandu, supaya pengawal di zon perindustrian tahu asal bahan."))}</p></div>` + card(0, L("Pass", "Pas", "Pas"), summary + `<div class="actions"><button class="btn yellow big" data-act="newpass">${tr(L("New pass", "Pas baru", "Pas baharu"))}</button></div>`);
     }
     return stepper + body + list;
   },
   acts: {
     request: S => { if (!(S.item && S.co && S.veh)) return; S.no = "GP-" + String(458 + S.log.length).padStart(4, "0"); S.ts.req = now(); S.step = 1; },
     approve: S => { S.ts.app = now(); S.step = 2; },
-    scan: S => { S.ts.out = now(); S.step = 3; S.log.unshift({ id: S.no, item: S.item, co: S.co, t: S.ts.out }); },
-    newpass: S => { Object.assign(S, { item: null, qty: "1", co: null, veh: null, step: 0, no: null, ts: {} }); }
+    sigreq: S => { S.sig.req = true; S.ts.req = now(); },
+    sigapp: S => { S.sig.app = true; S.ts.app = now(); },
+    handover: S => { if (S.sig.req && S.sig.app) S.step = 3; },
+    scan: S => { S.ts.out = now(); S.step = 4; S.log.unshift({ id: S.no, item: S.item, co: S.co, t: S.ts.out }); },
+    newpass: S => { Object.assign(S, { item: null, qty: "1", co: null, veh: null, step: 0, no: null, ts: {}, sig: {} }); }
   }
 };
 

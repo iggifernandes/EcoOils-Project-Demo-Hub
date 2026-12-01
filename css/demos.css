@@ -60,3 +60,19 @@
 .role{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
 .rep{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
 .rep .pcard{margin:0}
+
+/* v1.11: Gate Pass paper pass with hand signatures */
+.paper{background:#fff;color:#231f20;border-radius:6px;padding:16px;box-shadow:0 2px 14px rgba(0,0,0,.35);margin-bottom:14px}
+.paper .phead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid #231f20;padding-bottom:6px;margin-bottom:10px;flex-wrap:wrap}
+.paper .phead small{color:#666;letter-spacing:.08em}
+.paper .kv span{color:#666}
+.paper .qrbox{background:#fff}
+.sigrow{display:flex;gap:14px;margin-top:12px}
+.sigbox{flex:1;min-width:0;text-align:center}
+.sigline{height:54px;border-bottom:2px solid #231f20;display:flex;align-items:center;justify-content:center}
+.sigbox small{display:block;color:#555;font-size:.7rem;letter-spacing:.06em;margin-top:4px}
+.sigbox small.sd{color:#1a3a8f;min-height:1em}
+.sigsvg{width:100%;max-width:130px;height:46px}
+.paper.small{padding:10px;max-width:220px;margin:0}
+.paper.small .sigrow{gap:6px}
+.paper.small .sigsvg{height:28px}

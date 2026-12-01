@@ -35,6 +35,45 @@ const sceneSvg = (tidy) => `<svg class="ph" viewBox="0 0 240 120" role="img" ari
   ${tidy
     ? `<rect x="30" y="52" width="180" height="8" fill="#8a8a8a"/><rect x="40" y="60" width="6" height="28" fill="#8a8a8a"/><rect x="194" y="60" width="6" height="28" fill="#8a8a8a"/><rect x="60" y="72" width="40" height="16" fill="${G}"/><rect x="110" y="72" width="40" height="16" fill="${G}"/><path d="M200 24l8 8 14-16" stroke="${G}" stroke-width="5" fill="none"/>`
     : `<rect x="30" y="56" width="180" height="8" fill="#8a8a8a" transform="rotate(-6 120 60)"/><rect x="50" y="78" width="30" height="10" fill="#b5651d" transform="rotate(14 60 80)"/><rect x="100" y="84" width="50" height="5" fill="#777" transform="rotate(-20 120 86)"/><circle cx="170" cy="82" r="8" fill="#555"/><path d="M196 18l24 24M220 18l-24 24" stroke="${R}" stroke-width="5"/>`}</svg>`;
+const meetingSvg = () => `<svg class="ph" viewBox="0 0 480 270" role="img" aria-label="sample illustration: contractor representatives seated around a table for the meeting">
+  <rect width="480" height="270" fill="#e9eef2"/>
+  <rect y="0" width="480" height="150" fill="#dfe6ec"/>
+  <rect y="150" width="480" height="120" fill="#c9b79c"/>
+  <!-- wall screen -->
+  <rect x="150" y="26" width="180" height="76" rx="4" fill="#1b1b1d"/>
+  <rect x="156" y="32" width="168" height="64" fill="#2d3a45"/>
+  <text x="240" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#FFC600">SIMOPS MEETING</text>
+  <rect x="166" y="60" width="52" height="8" fill="#44a276"/><rect x="166" y="72" width="76" height="8" fill="#dd1d21"/><rect x="166" y="84" width="40" height="6" fill="#8aa0b2"/>
+  <rect x="250" y="60" width="64" height="30" fill="#3c4c59"/><text x="282" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fff">Area map</text>
+  <!-- seated people behind table (back row) -->
+  <g>
+    <!-- person 1 -->
+    <rect x="62" y="128" width="64" height="62" rx="14" fill="#f2a900"/><circle cx="94" cy="112" r="17" fill="#e0ac7b"/><path d="M76 108a18 16 0 0 1 36 0z" fill="#ffffff"/><rect x="72" y="106" width="44" height="5" rx="2" fill="#e8e8e8"/>
+    <rect x="76" y="140" width="6" height="40" fill="#fff" opacity=".85"/><rect x="106" y="140" width="6" height="40" fill="#fff" opacity=".85"/>
+    <!-- person 2 -->
+    <rect x="146" y="124" width="64" height="66" rx="14" fill="#f2a900"/><circle cx="178" cy="108" r="17" fill="#8d5a3b"/><path d="M160 104a18 16 0 0 1 36 0z" fill="#ffd400"/><rect x="156" y="102" width="44" height="5" rx="2" fill="#e6bd00"/>
+    <rect x="160" y="136" width="6" height="44" fill="#fff" opacity=".85"/><rect x="190" y="136" width="6" height="44" fill="#fff" opacity=".85"/>
+    <!-- person 3 -->
+    <rect x="230" y="126" width="64" height="64" rx="14" fill="#f2a900"/><circle cx="262" cy="110" r="17" fill="#c68b5e"/><path d="M244 106a18 16 0 0 1 36 0z" fill="#dd1d21"/><rect x="240" y="104" width="44" height="5" rx="2" fill="#b81619"/>
+    <rect x="244" y="138" width="6" height="42" fill="#fff" opacity=".85"/><rect x="274" y="138" width="6" height="42" fill="#fff" opacity=".85"/>
+    <!-- person 4 -->
+    <rect x="314" y="128" width="64" height="62" rx="14" fill="#f2a900"/><circle cx="346" cy="112" r="17" fill="#e0ac7b"/><path d="M328 108a18 16 0 0 1 36 0z" fill="#2b6cb0"/><rect x="324" y="106" width="44" height="5" rx="2" fill="#225a96"/>
+    <rect x="328" y="140" width="6" height="40" fill="#fff" opacity=".85"/><rect x="358" y="140" width="6" height="40" fill="#fff" opacity=".85"/>
+    <!-- person 5 -->
+    <rect x="394" y="130" width="62" height="60" rx="14" fill="#f2a900"/><circle cx="425" cy="114" r="17" fill="#a96f47"/><path d="M407 110a18 16 0 0 1 36 0z" fill="#44a276"/><rect x="415" y="108" width="20" height="5" rx="2" fill="#378862"/>
+  </g>
+  <!-- table -->
+  <rect x="20" y="178" width="440" height="22" rx="4" fill="#8a5a2b"/>
+  <rect x="20" y="198" width="440" height="8" fill="#6d4520"/>
+  <rect x="44" y="206" width="10" height="46" fill="#5a3818"/><rect x="426" y="206" width="10" height="46" fill="#5a3818"/>
+  <!-- items on table -->
+  <rect x="70" y="168" width="40" height="10" rx="1" fill="#f7f7f7"/><rect x="80" y="165" width="22" height="3" fill="#cfd6dc"/>
+  <rect x="150" y="160" width="40" height="18" rx="2" fill="#4b5560"/><rect x="154" y="163" width="32" height="12" fill="#9cc3e4"/>
+  <rect x="238" y="168" width="44" height="10" rx="1" fill="#f7f7f7"/><rect x="246" y="165" width="28" height="3" fill="#cfd6dc"/>
+  <ellipse cx="330" cy="172" rx="9" ry="3" fill="#e8e8e8"/><rect x="321" y="164" width="18" height="8" rx="2" fill="#fff"/>
+  <rect x="396" y="166" width="40" height="12" rx="1" fill="#f7f7f7"/>
+  <text x="240" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#58626b" letter-spacing="1">SAMPLE ILLUSTRATION · NOT A REAL PHOTO</text>
+</svg>`;
 function qrSvg(text) {
   try { const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
   catch (e) { return "<div style='width:140px;height:140px;background:#ddd'></div>"; }
@@ -73,15 +112,16 @@ const TOURS = {
         <div class="go" style="margin-top:10px">Send for approval</div></div>
       <div class="card" data-t="approve"><h5>Approval</h5><p>Requested by: <b>User A</b></p><p style="margin:6px 0 10px">Approver: <b>HSSE Officer (sample)</b></p>
         <div class="opts"><span class="opt on">Approve</span><span class="opt">Reject</span></div></div></div>
-      <div class="row"><div class="card"><h5>Pass issued</h5><div class="qrbox" data-t="qr">${qrSvg("DEMO-GATEPASS-0001")}</div><p style="text-align:center">GP-0001 · valid today</p></div>
+      <div class="row"><div class="card" data-t="paper"><h5>Paper pass · signed by hand</h5><div class="qrbox">${qrSvg("DEMO-GATEPASS-0001")}</div><p style="text-align:center">GP-0001 · EOSM-HSSE-FM003</p>
+        <div style="display:flex;gap:10px;margin-top:8px;text-align:center"><div style="flex:1;border-bottom:2px solid #231f20"><svg viewBox="0 0 120 40" style="width:100%;max-width:110px;height:34px" aria-hidden="true"><path d="M6 28c8-22 14-24 12-6s-6 14 4 6 8-18 16-14-2 18 8 10 12-12 14-4 4 10 12 2 10-8 16-6 10 6 14 0" fill="none" stroke="#1a3a8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><small style="display:block;color:#666">Requester</small></div><div style="flex:1;border-bottom:2px solid #231f20"><svg viewBox="0 0 120 40" style="width:100%;max-width:110px;height:34px" aria-hidden="true"><path d="M8 24c6-14 10-20 12-12s-8 20 2 14 12-18 14-8-4 14 6 8 10-14 18-8 2 12 10 4 14-14 18-6 6 8 12 6" fill="none" stroke="#1a3a8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><small style="display:block;color:#666">HSSE approver</small></div></div></div>
       <div class="card"><div data-t="guard"><h5>Security gate</h5><div class="opts" style="margin-bottom:8px"><span class="opt on">Scan QR</span></div><p><span class="pill g">VALID</span> &nbsp;2 items · exit 14:32</p></div>
         <div data-t="log" style="margin-top:14px"><h5>Gate log</h5><table><tr><td>14:32</td><td>GP-0001</td><td><span class="pill g">Out</span></td></tr><tr><td>11:05</td><td>GP-0000</td><td><span class="pill g">Out</span></td></tr></table></div></div></div>`,
     steps: [
       S("items", ["List what leaves site", "Daftar barang keluar", "Senaraikan barang keluar tapak"], ["Add items, quantity and reason in a simple form.", "Isi barang, jumlah dan alasan dalam formulir sederhana.", "Isi barang, kuantiti dan sebab dalam borang mudah."]),
       S("approve", ["One tap approval", "Persetujuan satu sentuhan", "Kelulusan satu sentuhan"], ["The approver gets it on the phone and approves or rejects.", "Penyetuju menerimanya di ponsel lalu menyetujui atau menolak.", "Pelulus menerimanya di telefon dan meluluskan atau menolak."]),
-      S("qr", ["A QR pass, not paper", "Pas QR, bukan kertas", "Pas QR, bukan kertas"], ["Approved requests become a QR code on the driver's phone.", "Permintaan yang disetujui menjadi kode QR di ponsel pengemudi.", "Permintaan yang diluluskan menjadi kod QR di telefon pemandu."]),
-      S("guard", ["Guard scans, instantly", "Satpam memindai", "Pengawal mengimbas"], ["Security scans and sees valid or not valid in a second.", "Keamanan memindai dan melihat sah atau tidak dalam sedetik.", "Keselamatan mengimbas dan lihat sah atau tidak dalam sesaat."]),
-      S("log", ["Everything logged", "Semua tercatat", "Semua direkodkan"], ["Every movement is recorded with time. Audit-ready.", "Setiap pergerakan tercatat dengan waktu. Siap audit.", "Setiap pergerakan direkod dengan masa. Sedia audit."])]
+      S("paper", ["Print and sign on paper", "Cetak dan tanda tangan di kertas", "Cetak dan tandatangan di kertas"], ["The approved pass is printed. The requester and HSSE sign it by hand. The QR on the paper links to the record.", "Pas yang disetujui dicetak. Pemohon dan HSSE menandatanganinya. QR di kertas terhubung ke catatan.", "Pas yang diluluskan dicetak. Pemohon dan HSSE menandatanganinya. QR pada kertas dipautkan ke rekod."]),
+      S("guard", ["Guard scans the paper's QR", "Satpam memindai QR di kertas", "Pengawal mengimbas QR pada kertas"], ["At the gate the guard scans the QR on the paper and sees valid or not valid in a second, then releases the load.", "Di gerbang satpam memindai QR di kertas dan melihat sah atau tidak dalam sedetik, lalu melepas muatan.", "Di pintu pengawal mengimbas QR pada kertas dan lihat sah atau tidak dalam sesaat, kemudian melepaskan muatan."]),
+      S("log", ["Released and logged", "Dilepas dan tercatat", "Dilepaskan dan direkodkan"], ["Every release is recorded with the time. The paper is not kept at the gate; it goes out with the driver. Audit-ready.", "Setiap pelepasan tercatat dengan waktu. Kertas tidak ditahan di gerbang; kertas ikut bersama pengemudi. Siap audit.", "Setiap pelepasan direkod dengan masa. Kertas tidak ditahan di pintu; kertas keluar bersama pemandu. Sedia audit."])]
   },
   walk: {
     title: ["Walkthrough", "Walkthrough", "Walkthrough"],
@@ -190,12 +230,14 @@ const TOURS = {
         <tr><td>A</td><td>·</td><td><span class="pill r">✕</span></td><td><span class="pill g">✓</span></td><td><span class="pill g">✓</span></td></tr>
         <tr><td>B</td><td><span class="pill r">✕</span></td><td>·</td><td><span class="pill y">!</span></td><td><span class="pill g">✓</span></td></tr></table></div>
       <div class="card" data-t="constraint"><h5>Agreed controls</h5><div class="chk"><span>Hot work moves to Tuesday</span><span class="pill g">Agreed</span></div><div class="chk"><span>Barricade Area 3 north</span><span class="pill g">Agreed</span></div></div></div>
+      <div class="card" data-t="mphoto"><h5>Meeting photo</h5>${meetingSvg()}<p style="margin-top:6px">Contractor representatives at the meeting table (sample illustration)</p></div>
       <div class="row"><div class="card" data-t="sign"><h5>Sign-off</h5><div class="chk"><span>Contractor A</span><span class="pill g">✓</span></div><div class="chk"><span>Contractor B</span><span class="pill g">✓</span></div></div>
       <div class="card" data-t="print"><h5>Minutes</h5><div class="go">Print one-page minutes</div></div></div>`,
     steps: [
       S("acts", ["Everyone's work in one view", "Semua pekerjaan dalam satu tampilan", "Semua kerja dalam satu paparan"], ["Activities by contractor, area and risk.", "Aktivitas per kontraktor, area dan risiko.", "Aktiviti mengikut kontraktor, kawasan dan risiko."]),
       S("matrix", ["Spot clashes early", "Temukan benturan lebih awal", "Kesan percanggahan awal"], ["The matrix shows which jobs cannot run together.", "Matriks menunjukkan pekerjaan yang tak boleh bersamaan.", "Matriks menunjukkan kerja yang tidak boleh serentak."]),
       S("constraint", ["Agree the controls", "Sepakati pengendalian", "Persetujui kawalan"], ["Decisions are written down in the meeting.", "Keputusan dicatat langsung dalam rapat.", "Keputusan ditulis terus dalam mesyuarat."]),
+      S("mphoto", ["Photo of who attended", "Foto peserta rapat", "Foto yang hadir"], ["Add a photo of the people at the table, for the signed record.", "Tambahkan foto peserta di meja rapat untuk catatan yang ditandatangani.", "Tambah foto mereka yang hadir di meja mesyuarat untuk rekod bertanda tangan."]),
       S("sign", ["Sign on the screen", "Tanda tangan di layar", "Tandatangan di skrin"], ["Each contractor confirms on the spot.", "Setiap kontraktor mengonfirmasi di tempat.", "Setiap kontraktor mengesahkan di tempat."]),
       S("print", ["One-page minutes", "Notulen satu halaman", "Minit satu muka surat"], ["Print or share the minutes straight away.", "Cetak atau bagikan notulen langsung.", "Cetak atau kongsi minit serta-merta."])]
   }
