@@ -16,16 +16,17 @@
   <a class="btn ghost" href="index.html" id="back">← Demo Hub</a>
   <h1 id="title"></h1>
   <div class="right">
-    <div class="ver" id="ver">v1.9</div>
+    <div class="ver" id="ver">v1.10</div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="id">ID</button><button data-l="ms">MS</button></div>
   </div>
 </header>
 <nav class="wlist" id="list"></nav>
-<main class="wstage"><video id="v" muted autoplay playsinline controls preload="auto"></video></main>
+<main class="wstage"><video id="v" muted autoplay playsinline preload="auto"></video></main>
+<div class="wseek"><button class="btn ghost" id="pp" aria-label="Play / pause">⏸</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"><span id="tm">0:00</span></div>
 <div class="wbar">
   <button class="btn ghost" id="prev"></button>
   <button class="btn ghost" id="next"></button>
-  <span class="seg" id="speed" role="group" aria-label="Speed"><button data-s="1">1×</button><button data-s="1.5">1.5×</button><button data-s="2">2×</button></span>
+  <span class="seg" id="speed" role="group" aria-label="Speed"><button data-s="0.75">0.75×</button><button data-s="1">1×</button><button data-s="1.25">1.25×</button><button data-s="1.5">1.5×</button><button data-s="2">2×</button></span>
   <button class="btn" id="all"></button>
   <button class="btn ghost" id="full"></button>
   <a class="btn yellow" id="try"></a>

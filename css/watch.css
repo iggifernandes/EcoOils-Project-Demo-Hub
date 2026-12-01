@@ -14,3 +14,10 @@ body.watch{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:c
 .seg button[aria-pressed=true]{background:var(--green);color:#fff}
 .wnote{text-align:center;color:var(--muted);font-size:.8rem;padding:2px var(--pad) 8px}
 @media (max-width:640px){body.watch{height:auto;overflow:auto}.wtop{flex-wrap:wrap}.wstage{flex:none;aspect-ratio:16/9}}
+
+/* v1.10: controls sit below the picture (the captions are inside the video) */
+.wseek{display:flex;align-items:center;gap:10px;padding:4px var(--pad)}
+.wseek #pp{min-height:36px;min-width:44px;padding:.3em .8em}
+.wseek input[type=range]{flex:1;accent-color:var(--yellow);height:28px}
+.wseek #tm{color:var(--muted);font-size:.78rem;min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
+.wstage video{cursor:pointer}

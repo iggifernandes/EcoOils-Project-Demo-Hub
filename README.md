@@ -58,3 +58,7 @@ Uses `BarcodeDetector` + `getUserMedia` (Chrome / Edge on Android and desktop; n
 
 ## v1.8 – Site Induction VIP link
 • The Site Induction tile has a yellow button that opens the live induction app with `?vip=1`: no PIN, every page can be skimmed with Next/Back, the videos are hidden, and a watermarked DEMO certificate (no QR, nothing recorded) is issued after an optional name. Needs internet (not cached offline). Add `#vip` or `?vip=1` to the induction address to use it anywhere.
+
+## v1.10 – Watch it happen
+• Default speed is 1.25× (buttons 0.75× / 1× / 1.25× / 1.5× / 2×; earlier saved speeds are ignored).
+• The player's own control bar was covering the captions that are part of the video; it is replaced by a play/pause and seek bar below the picture. Tap the picture to pause.

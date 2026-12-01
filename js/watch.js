@@ -28,7 +28,7 @@ const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 let all = q.get("all") === "1";
 let i = Math.max(0, LIST.findIndex(a => a.id === q.get("app")));
-let speed = Number(localStorage.getItem("demohub.speed")) || 1;
+let speed = Number(localStorage.getItem("demohub.speed125")) || 1.25;   /* 1.25× default (new key: older saved speeds are ignored) */
 const v = $("#v");
 
 function paint() {
@@ -61,12 +61,22 @@ v.addEventListener("ended", () => { if (all) load(i + 1); });
 document.addEventListener("click", e => {
   const l = e.target.closest(".lang button"); if (l) { I18N.set(l.dataset.l); paint(); }
   const k = e.target.closest("#list button"); if (k) load(Number(k.dataset.k));
-  const s = e.target.closest("#speed button"); if (s) { speed = Number(s.dataset.s); localStorage.setItem("demohub.speed", speed); v.defaultPlaybackRate = speed; v.playbackRate = speed; paint(); }
+  const s = e.target.closest("#speed button"); if (s) { speed = Number(s.dataset.s); localStorage.setItem("demohub.speed125", speed); v.defaultPlaybackRate = speed; v.playbackRate = speed; paint(); }
 });
 $("#prev").onclick = () => load(i - 1);
 $("#next").onclick = () => load(i + 1);
 $("#all").onclick = () => { all = !all; v.loop = !all; history.replaceState(null, "", `watch.html?app=${LIST[i].id}${all ? "&all=1" : ""}`); v.play().catch(() => {}); paint(); };
-$("#full").onclick = () => { (v.requestFullscreen || v.webkitRequestFullscreen || (() => {})).call(v); };
+$("#full").onclick = () => { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); };
+/* own controls below the picture, so nothing sits on top of the captions that are part of the video */
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+const seek = $("#seek"); let dragging = false;
+v.addEventListener("timeupdate", () => { if (!dragging && v.duration) seek.value = Math.round(v.currentTime / v.duration * 1000); $("#tm").textContent = fmt(v.currentTime) + " / " + fmt(v.duration); });
+seek.addEventListener("input", () => { dragging = true; if (v.duration) v.currentTime = seek.value / 1000 * v.duration; });
+seek.addEventListener("change", () => { dragging = false; });
+const ppIcon = () => { $("#pp").textContent = v.paused ? "▶" : "⏸"; };
+v.addEventListener("play", ppIcon); v.addEventListener("pause", ppIcon);
+const toggle = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
+$("#pp").onclick = toggle; v.onclick = toggle;
 I18N.set(I18N.lang);
 load(i);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
