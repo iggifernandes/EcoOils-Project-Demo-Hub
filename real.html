@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoOils Demo Hub – real app demo</title>
+<meta name="theme-color" content="#1b1b1d">
+<style>
+html,body{margin:0;height:100%;background:#1b1b1d;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+.bar{position:fixed;top:0;left:0;right:0;height:34px;background:#ffc600;color:#1b1b1d;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:13px;font-weight:600;z-index:5}
+.bar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar a,.bar button{background:#1b1b1d;color:#fff;border:0;border-radius:6px;padding:5px 10px;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
+iframe{position:fixed;top:34px;left:0;width:100%;height:calc(100% - 34px);border:0;background:#fff}
+#msg{color:#fff;padding:60px 20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bar"><span id="t">DEMO · the real app with sample data · nothing is saved or sent</span><button id="fs">Fill sample</button><button id="rs">Restart demo</button><a href="index.html">Demo Hub</a></div>
+<div id="msg">Loading the real app…</div>
+<script src="js/gas-mock.js"></script>
+<script src="js/real.js"></script>
+</body>
+</html>
