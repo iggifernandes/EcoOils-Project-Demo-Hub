@@ -1,5 +1,5 @@
 /* EcoOils Demo Hub - front door: tiles, language, tours, idle/attract mode. */
-const VERSION = "v1.17";
+const VERSION = "v1.18";
 /* STAFF (admin) mode: live-app links are hidden for visitors. The only way in is the Admin login (js/admin.js):
    a PIN checked by the hub-auth service, which is set only by an emailed code. ?staff=1 no longer does anything. */
 try { localStorage.removeItem("demohub.staff"); } catch (e) {}
