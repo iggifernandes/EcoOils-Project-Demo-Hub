@@ -14,7 +14,7 @@ Locally: run `python3 -m http.server` in this folder and browse to http://localh
 ## v1.5: interactive sample-data demos (no login, no real data)
 * `demo.html?app=uauc|gate|driver|track|walk` (`js/demos.js`, `css/demos.css`): UA/UC report, Material Gate Pass (request, HSSE approve, QR, gate scan), Driver's pre-use checklist and trip log, HSSE Tracker dashboard, Walkthrough before/after close-out and pictorial report. Each takes about 1 minute.
 * Reset: **Reset demo** button, or automatic after 60 s idle (returns to the Hub attract screen). Everything is stored in the browser only.
-* **Live-app links are hidden by default** so visitors cannot reach real data. Open `index.html?staff=1` once on a device to show them; `?staff=0` hides them again.
+* **Live-app links are hidden by default** so visitors cannot reach real data. Use the **Admin** link at the bottom of the hub (see v1.14); `?staff=1` no longer works.
 
 ## What is inside
 * `index.html` – home: 9 app tiles (Take a tour / Open live app), Live / Testing / Coming soon register with summary, EN / ID / MS toggle, version top right above the toggle, "DEMO – sample data" ribbon.
@@ -76,3 +76,7 @@ Uses `BarcodeDetector` + `getUserMedia` (Chrome / Edge on Android and desktop; n
 • `real.html?app=gate` now has two tabs on one shared stand-in: **1 · IC: Gate Pass** (the real Gate Pass app) and **2 · Guard: Patrol** (the real Security Patrol app, already logged in as "Sample Guard"; it loads the live `index.html` and `Code.gs` of the Patrol site). The Patrol backend talks to the Gate Pass stand-in the same way it talks to the real one (`GATEPASS_URL` / `GATEPASS_SECRET` bridge).
 • Demo path: **Fill sample** → Next, Next, Submit (pass with QR) → **Attach signed copy** (stands in for scanning the paper with four signatures) → tab 2 → **Gate pass** → open the pass → tick the five checks → **Release vehicle**.
 • Both apps are the live versions, so the demo follows any future change automatically. Needs internet. Nothing is saved or sent.
+
+## v1.14 – Admin login
+• Live-app links and STAFF mode now need the **Admin** login (link at the very bottom of the Hub). It uses the same PIN service as the Master HSSE Hub (`hub-auth.gs`): the PIN is never in the code, it is set only through "Forgot PIN / set PIN" (a 6-digit code is emailed to the owner account), 5 wrong PINs lock it for 15 minutes, and "Trust this device" keeps a 90-day token that the service re-checks on every page load. `?staff=1` is disabled, so nobody can switch it on from the address bar.
+• To make the code go to the work mailbox instead of the Google account that owns the script, set Script Property `ADMIN_EMAIL` and deploy hub-auth.gs v2.3.0 (optional).

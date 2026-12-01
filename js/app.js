@@ -1,10 +1,9 @@
 /* EcoOils Demo Hub - front door: tiles, language, tours, idle/attract mode. */
-const VERSION = "v1.13";
-/* STAFF mode: live-app links are hidden by default so visitors only reach sample-data demos.
-   Open index.html?staff=1 once on a device to show them (e.g. for Iggy); ?staff=0 hides them again. */
-const _q = new URLSearchParams(location.search).get("staff");
-if (_q === "1") localStorage.setItem("demohub.staff", "1"); if (_q === "0") localStorage.removeItem("demohub.staff");
-const STAFF = localStorage.getItem("demohub.staff") === "1";
+const VERSION = "v1.14";
+/* STAFF (admin) mode: live-app links are hidden for visitors. The only way in is the Admin login (js/admin.js):
+   a PIN checked by the hub-auth service, which is set only by an emailed code. ?staff=1 no longer does anything. */
+try { localStorage.removeItem("demohub.staff"); } catch (e) {}
+let STAFF = false;
 const DEMOS = ["uauc", "gate", "walk", "track", "driver"]; /* apps with an interactive sample-data demo (demo.html) */
 
 /* Live app URLs: pattern https://iggifernandes.github.io/EcoOils-Project-<repo>/ . The apps open on Iggy's own login.

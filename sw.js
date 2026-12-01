@@ -1,7 +1,7 @@
 /* Simple offline cache: pre-cache the whole demo on first load, serve cache-first.
    Bump CACHE when files change so booth devices pick up the update. */
-const CACHE = "demohub-v1.13";
-const FILES = ["./", "index.html", "patroli.html", "patroli-qr.html", "demo.html", "real.html", "js/gas-mock.js", "js/real.js", "scan.html", "demo-qr.html", "css/style.css", "css/patroli.css", "css/demos.css",
+const CACHE = "demohub-v1.14";
+const FILES = ["./", "index.html", "patroli.html", "patroli-qr.html", "demo.html", "real.html", "js/gas-mock.js", "js/real.js", "js/admin.js", "scan.html", "demo-qr.html", "css/style.css", "css/patroli.css", "css/demos.css",
   "js/i18n.js", "js/mocks.js", "js/tour.js", "js/app.js", "js/patroli.js", "js/demos.js", "js/scan.js", "js/sync.js", "vendor/qrcode.js", "vendor/jsQR.js", "watch.html", "css/watch.css", "js/watch.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 /* the recordings are cached too (offline booth); one failing does not stop the install */
 const VIDEOS = ["uauc", "gate", "walk", "track", "disc", "evr", "driver", "induct", "simops", "patrol"].map(a => "videos/" + a + ".webm");
