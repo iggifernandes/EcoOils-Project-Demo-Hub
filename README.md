@@ -50,3 +50,6 @@ Uses `BarcodeDetector` + `getUserMedia` (Chrome / Edge on Android and desktop; n
 • `demo-qr.html`: print-ready sheet of 8 demo QR cards (matte, laminate). Visitors can also scan them with their own phone.
 • Can't scan? Pick-a-demo buttons sit beside the camera. 60 s idle returns to the attract screen.
 • `index.html?tour=<id>` opens a guided tour directly; `patroli.html?scan=N` scans checkpoint N.
+
+## v1.8 – Site Induction VIP link
+• The Site Induction tile has a yellow button that opens the live induction app with `?vip=1`: no PIN, every page can be skimmed with Next/Back, the videos are hidden, and a watermarked DEMO certificate (no QR, nothing recorded) is issued after an optional name. Needs internet (not cached offline). Add `#vip` or `?vip=1` to the induction address to use it anywhere.

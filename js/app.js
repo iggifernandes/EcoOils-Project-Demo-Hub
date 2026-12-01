@@ -1,5 +1,5 @@
 /* EcoOils Demo Hub - front door: tiles, language, tours, idle/attract mode. */
-const VERSION = "v1.7";
+const VERSION = "v1.8";
 /* STAFF mode: live-app links are hidden by default so visitors only reach sample-data demos.
    Open index.html?staff=1 once on a device to show them (e.g. for Iggy); ?staff=0 hides them again. */
 const _q = new URLSearchParams(location.search).get("staff");
@@ -92,6 +92,7 @@ function render() {
   $("#apps").innerHTML = APPS.map(a => `<article class="tile">
     <div class="ico">${svgIco(a.id)}</div><h3>${esc(p(a.name))}</h3><p>${esc(p(a.purpose))}</p>
     <div class="btns">${DEMOS.includes(a.id) ? `<a class="btn yellow" href="demo.html?app=${a.id}">${t("tryDemo")}</a><button class="btn ghost" data-tour="${a.id}">${t("tour")}</button>` : `<button class="btn" data-tour="${a.id}">${t("tour")}</button>`}
+    ${a.id === "induct" ? `<a class="btn yellow" href="${URLS.induct}?vip=1">${t("vipSkim")}</a>` : ""}
     ${STAFF ? `<a class="btn ghost" href="${URLS[a.id]}" target="_blank" rel="noopener">${t("open")}</a>` : ""}</div></article>`).join("");
   const reg = REGISTER.filter(d => d.show !== false);
   const groups = { live: [], testing: [], soon: [] };
